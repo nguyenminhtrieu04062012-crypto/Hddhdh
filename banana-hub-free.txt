@@ -1,0 +1,157 @@
+--[[
+    NULL REMEUM FRAMEWORK
+    Thiết kế: Black Premium Theme
+    Chức năng: Key System + Tab Navigation
+]]
+
+local Library = {}
+local Players = game:GetService("Players")
+local TweenService = game:GetService("TweenService")
+local UserInputService = game:GetService("UserInputService")
+local CoreGui = game:GetService("CoreGui")
+
+-- 1. TẠO SCREEN GUI
+local ScreenGui = Instance.new("ScreenGui")
+ScreenGui.Name = "NullRemeum_Premium"
+ScreenGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+if pcall(function() return CoreGui end) then
+    ScreenGui.Parent = CoreGui
+else
+    ScreenGui.Parent = Players.LocalPlayer:WaitForChild("PlayerGui")
+end
+
+-- 2. NÚT BÁT QUÁI (TOGGLE)
+local ToggleButton = Instance.new("ImageButton")
+ToggleButton.Name = "NullToggle"
+ToggleButton.Parent = ScreenGui
+ToggleButton.Size = UDim2.new(0, 60, 0, 60)
+ToggleButton.Position = UDim2.new(0, 20, 0.5, 0)
+ToggleButton.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+ToggleButton.Image = "rbxassetid://7072724949" -- Icon Bát Quái
+ToggleButton.Draggable = true -- Có thể kéo thả
+
+local BtnCorner = Instance.new("UICorner", ToggleButton)
+BtnCorner.CornerRadius = UDim.new(1, 0)
+
+-- 3. KHUNG CHÍNH (MAIN HUB)
+local MainFrame = Instance.new("Frame")
+MainFrame.Name = "MainFrame"
+MainFrame.Parent = ScreenGui
+MainFrame.Size = UDim2.new(0, 500, 0, 350)
+MainFrame.Position = UDim2.new(0.5, -250, 0.5, -175)
+MainFrame.BackgroundColor3 = Color3.fromRGB(15, 15, 15)
+MainFrame.BorderSizePixel = 0
+MainFrame.Visible = false
+
+local MainCorner = Instance.new("UICorner", MainFrame)
+MainCorner.CornerRadius = UDim.new(0, 10)
+
+-- Sidebar (Bên trái chứa các Tab)
+local Sidebar = Instance.new("Frame")
+Sidebar.Name = "Sidebar"
+Sidebar.Parent = MainFrame
+Sidebar.Size = UDim2.new(0, 130, 1, -40)
+Sidebar.Position = UDim2.new(0, 5, 0, 35)
+Sidebar.BackgroundTransparency = 1
+
+local UIList = Instance.new("UIListLayout", Sidebar)
+UIList.Padding = UDim.new(0, 5)
+
+-- Container (Bên phải chứa nội dung)
+local Container = Instance.new("Frame")
+Container.Name = "Container"
+Container.Parent = MainFrame
+Container.Size = UDim2.new(1, -145, 1, -45)
+Container.Position = UDim2.new(0, 140, 0, 40)
+Container.BackgroundColor3 = Color3.fromRGB(20, 20, 20)
+Instance.new("UICorner", Container)
+
+--------------------------------------------------------------------------------
+-- HỆ THỐNG KEY (GIAO DIỆN)
+--------------------------------------------------------------------------------
+local KeySystem = Instance.new("Frame")
+KeySystem.Name = "KeySystem"
+KeySystem.Parent = MainFrame
+KeySystem.Size = UDim2.new(1, 0, 1, 0)
+KeySystem.BackgroundColor3 = Color3.fromRGB(10, 10, 10)
+KeySystem.ZIndex = 5
+
+local KeyInput = Instance.new("TextBox")
+KeyInput.Parent = KeySystem
+KeyInput.Size = UDim2.new(0, 250, 0, 40)
+KeyInput.Position = UDim2.new(0.5, -125, 0.4, 0)
+KeyInput.PlaceholderText = "Nhập Key tại đây..."
+KeyInput.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
+KeyInput.TextColor3 = Color3.new(1,1,1)
+Instance.new("UICorner", KeyInput)
+
+local CheckBtn = Instance.new("TextButton")
+CheckBtn.Parent = KeySystem
+CheckBtn.Size = UDim2.new(0, 120, 0, 35)
+CheckBtn.Position = UDim2.new(0.5, -125, 0.6, 0)
+CheckBtn.Text = "Check Key"
+CheckBtn.BackgroundColor3 = Color3.fromRGB(0, 150, 0)
+CheckBtn.TextColor3 = Color3.new(1,1,1)
+Instance.new("UICorner", CheckBtn)
+
+local GetKeyBtn = Instance.new("TextButton")
+GetKeyBtn.Parent = KeySystem
+GetKeyBtn.Size = UDim2.new(0, 120, 0, 35)
+GetKeyBtn.Position = UDim2.new(0.5, 5, 0.6, 0)
+GetKeyBtn.Text = "Get Key"
+GetKeyBtn.BackgroundColor3 = Color3.fromRGB(70, 70, 70)
+GetKeyBtn.TextColor3 = Color3.new(1,1,1)
+Instance.new("UICorner", GetKeyBtn)
+
+--------------------------------------------------------------------------------
+-- LOGIC HOẠT ĐỘNG
+--------------------------------------------------------------------------------
+local ValidKey = "NULL-PREMIUM-2026"
+
+-- Mở/Đóng Menu
+ToggleButton.MouseButton1Click:Connect(function()
+    MainFrame.Visible = not MainFrame.Visible
+end)
+
+-- Xử lý Get Key
+GetKeyBtn.MouseButton1Click:Connect(function()
+    setclipboard("https://link-lay-key.com/null-remeum") -- Copy link vào bộ nhớ tạm
+    print("Đã copy link lấy key!")
+end)
+
+-- Xử lý Check Key
+CheckBtn.MouseButton1Click:Connect(function()
+    if KeyInput.Text == ValidKey then
+        KeySystem.Visible = false
+        print("Đăng nhập thành công!")
+    else
+        KeyInput.Text = ""
+        KeyInput.PlaceholderText = "SAI KEY RỒI!"
+        wait(1)
+        KeyInput.PlaceholderText = "Nhập Key tại đây..."
+    end
+end)
+
+-- Hàm tạo Tab (Giống trong video bạn gửi)
+local function CreateTab(name)
+    local TabBtn = Instance.new("TextButton")
+    TabBtn.Parent = Sidebar
+    TabBtn.Size = UDim2.new(1, 0, 0, 30)
+    TabBtn.BackgroundColor3 = Color3.fromRGB(40, 40, 40)
+    TabBtn.Text = name
+    TabBtn.TextColor3 = Color3.new(1,1,1)
+    TabBtn.Font = Enum.Font.GothamMedium
+    Instance.new("UICorner", TabBtn)
+    
+    return TabBtn
+end
+
+-- Thêm các Tab như video
+CreateTab("🏠 Home")
+CreateTab("🌾 Farming")
+CreateTab("🌊 Sea Event")
+CreateTab("⚔️ Combat")
+CreateTab("🎲 Fruit")
+CreateTab("⚙️ Settings")
+
+print("Null Remeum Loaded!")
